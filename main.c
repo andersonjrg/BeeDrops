@@ -180,7 +180,7 @@ void menu(Produto **listaProdutos, FilaEntregas *filaGeral, Carga **arvoreCargas
     puts("(2) Cadastrar Produtos");
     puts("(3) Cadastrar Entregas");
     puts("(4) Cadastrar Cargas");
-    puts("(5) Vitrine de Vendas");
+    puts("(5) Registro de Vendas");
     puts("(6) Relatórios");
     puts("(7) Sair");
     printL();

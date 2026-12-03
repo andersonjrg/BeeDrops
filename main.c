@@ -8,9 +8,7 @@ void printL(){
     puts("\n===========================================================");
 }
 
-void validation(){
-    char userCad[30] = "admin";
-    char senhaCad[30] = "1234";
+void validation(int *logado, char *userCad, char *senhaCad){
     char user[30];
     char senha[30];
 
@@ -28,6 +26,7 @@ void validation(){
             puts("Senha: ");
             scanf(" %29[^\n]", senha);
             if(strcmp(user, userCad) == 0 && strcmp(senha, senhaCad) == 0){
+                *logado = 1;
                 puts("Login realizado com sucesso!");
             }else{
                 puts("Usuário ou senha incorretos!");
@@ -38,7 +37,8 @@ void validation(){
             scanf(" %29[^\n]", userCad);
             puts("Nova senha: ");
             scanf(" %29[^\n]", senhaCad);
-            puts("Usuário registrado com sucesso!");
+            *logado = 1;
+            puts("Usuário registrado e logado com sucesso!");
             break;
         default:
             puts("Opção inválida!");
@@ -174,7 +174,7 @@ void relatorios(Produto *listaProdutos, FilaEntregas *filaGeral, Carga *arvoreCa
     }
 }
 
-void menu(Produto **listaProdutos, FilaEntregas *filaGeral, Carga **arvoreCargas){
+void menu(Produto **listaProdutos, FilaEntregas *filaGeral, Carga **arvoreCargas, int *logado, char *userCad, char *senhaCad){
     puts("\n\t\t     Menu Principal\n");
     puts("(1) Registrar/Login");
     puts("(2) Cadastrar Produtos");
@@ -188,10 +188,15 @@ void menu(Produto **listaProdutos, FilaEntregas *filaGeral, Carga **arvoreCargas
     int a;
     scanf("%d", &a);
 
+    if(a >= 2 && a <= 6 && !(*logado)){
+        puts("Acesso negado! Faça login ou registre-se na opção (1) primeiro.");
+        return;
+    }
+
     switch(a){
         case 1:
             system("cls");
-            validation();
+            validation(logado, userCad, senhaCad);
             break;
         case 2:
             cadastrarProd(listaProdutos);
@@ -225,11 +230,15 @@ int main(){
     inicializarFila(&filaGeral);
     Carga *arvoreCargas = NULL;
 
+    int logado = 0;
+    char userCad[30] = "admin";
+    char senhaCad[30] = "1234";
+
     printL();
     puts("\n\t\t\tBeeDrop");
     printL();
     while(1){
-        menu(&listaProdutos, &filaGeral, &arvoreCargas);
+        menu(&listaProdutos, &filaGeral, &arvoreCargas, &logado, userCad, senhaCad);
     }
 
     return 0;

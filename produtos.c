@@ -85,7 +85,7 @@ void buscarProdutoId(Produto *inicio, int id){
     Produto *temp =inicio;
     while(temp!=NULL){
         if(temp->idProd==id){
-            printf("ID: %d\n", temp->id);
+            printf("ID: %d\n", temp->idProd);
             printf("NOME: %s\n", temp->nome);
             printf("VALOR: %lf\n\n", temp->valor);
             return;

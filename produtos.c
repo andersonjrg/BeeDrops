@@ -46,10 +46,10 @@ void listarProdutos(Produto *inicio){
     }
 }
 
-void removerProdutoId(Produto **inicio, int id){
+Produto* removerProdutoId(Produto **inicio, int id){
     if(*inicio==NULL){
         puts("Lista vazia");
-        return;
+        return NULL;
     }
     Produto *temp = *inicio;
     while(temp->idProd!=id && temp->prox!=NULL){
@@ -61,36 +61,35 @@ void removerProdutoId(Produto **inicio, int id){
             if(*inicio!=NULL){
                 (*inicio)->ant=NULL;
             }
-            free(temp);
         }else if(temp->prox==NULL){
             temp->ant->prox=NULL;
-            free(temp);
         }else{
             temp->ant->prox=temp->prox;
             temp->prox->ant=temp->ant;
-            free(temp);
         }
+        temp->ant = NULL;
+        temp->prox = NULL;
+
         puts("Produto removido");
-        return;
+        return temp;
     }else{
         printf("ID %d não encontrado", id);
+        return NULL;
     }
 }
 
-void buscarProdutoId(Produto *inicio, int id){
+Produto* buscarProdutoId(Produto *inicio, int id){
     if(inicio==NULL){
         puts("Lista vazia\n");
-        return;
+        return NULL;
     }
     Produto *temp =inicio;
     while(temp!=NULL){
         if(temp->idProd==id){
-            printf("ID: %d\n", temp->idProd);
-            printf("NOME: %s\n", temp->nome);
-            printf("VALOR: %lf\n\n", temp->valor);
-            return;
+            return temp;
         }
         temp=temp->prox;
     }
-        puts("ID não encontrado");
+        puts("ID do produto não encontrado");
+        return NULL;
 }

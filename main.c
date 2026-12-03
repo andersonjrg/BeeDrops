@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <locale.h>
 
+
 void printL(){
     puts("\n===========================================================");
 
@@ -39,7 +40,7 @@ void relatorios(){
 
 }
 
-void printMenu(){
+void menu(){
     puts("\n\t\t     Menu Principal\n");
     puts("(1) Registrar/Login");
     puts("(2) Cadastrar Produtos");
@@ -76,7 +77,7 @@ void printMenu(){
         case 7:
             puts("");
             puts("Opção 7 escolhida: Saindo do sistema...\n");
-            break;
+            exit(0);
         default:
             printf("Opção inválida! Insira somente o número da opção desejada\n");
     }
@@ -90,8 +91,8 @@ int main(){
     printL();
     puts("\n\t\t\tBeeDrop");
     printL();
-    while(true){
-        printMenu();
+    while(1){
+        menu();
     }
 
 

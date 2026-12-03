@@ -22,7 +22,7 @@ typedef struct FilaEntregas{
 typedef struct Carga{
     int idCarga;
     char diaSaidaCaminhao[11];
-    FilaEntregas *filaEntregas;
+    FilaEntregas *entregasDaCarga;
     struct Carga *esq,*dir;
 }Carga;
 

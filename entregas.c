@@ -47,7 +47,7 @@ Entrega* desinfileirarEntrega(FilaEntregas *fila){
     fila->frente=removida->prox;
     
     if(fila->frente==NULL){
-        fila->tras==NULL;
+        fila->tras=NULL;
     }
     removida->prox =NULL;
     return removida;

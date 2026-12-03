@@ -27,4 +27,7 @@ typedef struct Carga{
 }Carga;
 
 
+//Fila
+void inicializarFila(FilaEntregas *fila);
+void listarFilaEntregas(FilaEntregas *fila);
 #endif

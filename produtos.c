@@ -3,14 +3,14 @@
 #include <string.h>
 #include "estruturas.h"
 
-int id=1;
+int idProd=1;
 Produto* criarProduto(char *nome, double valor){
     Produto *novoP = (Produto*) malloc(sizeof(Produto));
     if(novoP==NULL){
         puts("Erro de alocação de memória");
         return NULL;
     }
-    novoP->id=id;id++;
+    novoP->idProd=idProd;idProd++;
     strcpy(novoP->nome,nome);
     novoP->valor=valor;
     novoP->ant=NULL;
@@ -38,7 +38,7 @@ void listarProdutos(Produto *inicio){
 
     puts("Lista Produtos");
     while(temp!=NULL){
-        printf("ID: %d\n", temp->id);
+        printf("ID: %d\n", temp->idProd);
         printf("NOME: %s\n", temp->nome);
         printf("VALOR: %lf\n\n", temp->valor);
         
@@ -52,10 +52,10 @@ void removerProdutoId(Produto **inicio, int id){
         return;
     }
     Produto *temp = *inicio;
-    while(temp->id!=id && temp->prox!=NULL){
+    while(temp->idProd!=id && temp->prox!=NULL){
         temp=temp->prox;
     }
-    if(temp->id==id){
+    if(temp->idProd==id){
         if(temp==*inicio){
             *inicio=temp->prox;
             if(*inicio!=NULL){
@@ -84,7 +84,7 @@ void buscarProdutoId(Produto *inicio, int id){
     }
     Produto *temp =inicio;
     while(temp!=NULL){
-        if(temp->id==id){
+        if(temp->idProd==id){
             printf("ID: %d\n", temp->id);
             printf("NOME: %s\n", temp->nome);
             printf("VALOR: %lf\n\n", temp->valor);

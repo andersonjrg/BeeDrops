@@ -2,7 +2,7 @@
 #define ESTRUTURAS_H
 
 typedef struct Produto{
-    int id;
+    int idProd;
     char nome[50];
     double valor;
     struct Produto *ant,*prox;
@@ -18,5 +18,13 @@ typedef struct Entrega{
 typedef struct FilaEntregas{
     struct Entrega *frente,*tras;
 }FilaEntregas;
+
+typedef struct Carga{
+    int idCarga;
+    char diaSaidaCaminhao[11];
+    FilaEntregas *filaEntregas;
+    struct Carga *esq,*dir;
+}Carga;
+
 
 #endif

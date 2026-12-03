@@ -21,7 +21,7 @@ Entrega* criarEntrega(char *cpfDest, char *nomeDest, Produto *produto){
         puts("Erro de alocação de memória");
         return NULL;
     }
-    novaE->idProd=produto->id;
+    novaE->idProd=produto->idProd;
     strcpy(novaE->nomeDest,nomeDest);
     strcpy(novaE->cpfDest,cpfDest);
     novaE->prox=NULL;

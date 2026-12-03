@@ -1,13 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-typedef struct Produto{
-    int id;
-    char nome[50];
-    double valor;
-    struct Produto *ant,*prox;
-}Produto;
+#include "estruturas.h"
 
 int id=1;
 Produto* criarProduto(char *nome, double valor){
@@ -24,7 +18,6 @@ Produto* criarProduto(char *nome, double valor){
     return novoP;
 }
 
-
 //no fim
 void inserirProduto(Produto **inicio,Produto *novoP){
     if(*inicio==NULL){
@@ -40,7 +33,6 @@ void inserirProduto(Produto **inicio,Produto *novoP){
 
 } 
 
-
 void listarProdutos(Produto *inicio){
     Produto *temp= inicio;
 
@@ -53,7 +45,6 @@ void listarProdutos(Produto *inicio){
         temp=temp->prox;
     }
 }
-
 
 void removerProdutoId(Produto **inicio, int id){
     if(*inicio==NULL){
